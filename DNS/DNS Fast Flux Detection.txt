@@ -1,0 +1,17 @@
+FROM logs-*-*,logs-*,filebeat-*
+| WHERE event.category == "network"
+  AND network.protocol == "dns"
+  AND dns.question.type IN ("A", "AAAA")
+  AND dns.question.name IS NOT NULL
+  AND dns.answers.data IS NOT NULL
+| EVAL ttl_num = TO_LONG(microsoft_dnsserver.analytical.TTL)
+| EVAL window = DATE_TRUNC(15 minutes, @timestamp)
+| STATS distinct_ips = COUNT_DISTINCT(dns.answers.data),
+        queries = COUNT(*),
+        min_ttl = MIN(ttl_num),
+        max_ttl = MAX(ttl_num)
+  BY dns.question.name, window
+| WHERE distinct_ips >= 5
+  AND queries >= 2
+  AND max_ttl <= 300
+| SORT distinct_ips DESC, queries DESC

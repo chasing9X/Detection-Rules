@@ -1,0 +1,6 @@
+network where
+network .protocol == "dns" and microsoft_dnsserver.analytical.description : "AXFR response out" and
+event.outcome == "success"
+and not destination.ip == "Legitimate Name Server"
+and not destination.ip == "Legitimate Name Server"
+and not destination.ip == "Legitimate Name Server"

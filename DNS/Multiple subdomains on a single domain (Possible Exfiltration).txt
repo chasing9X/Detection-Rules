@@ -1,0 +1,10 @@
+FROM logs-zeek.dns-*,logs-network_traffic.dns-*,logs-microsoft_dnsserver.analytical-* | 
+STATS COUNT_DISTINCT(dns.question.name) BY dns.question.registered_domain |
+WHERE `COUNT_DISTINCT(dns.question.name)` > 30
+AND `dns.question.registered_domain`!="192.in-addr.arpa"
+AND `dns.question.registered_domain`!="azure.com"
+AND `dns.question.registered_domain`!="microsoft.com"
+AND `dns.question.registered_domain`!="kaspersky.com"
+AND `dns.question.registered_domain`!="akadns.net"
+AND `dns.question.registered_domain`!="172.in-addr.arpa"
+AND `dns.question.registered_domain`!="akamaiedge.net"
