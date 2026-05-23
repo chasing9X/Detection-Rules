@@ -1,0 +1,10 @@
+Detection of Ransomwares generic Behaviors before the Encryption Phase.
+Impact (TA0040), Defense Evasion (TA0005), Inhibit System Recovery (T1490), Data Encrypted for Impact (T1486)
+
+
+sequence by host.name with maxspan=3m
+[ process where event.type == "start" and
+process.name == "vssadmin.exe" and
+process.args : "*delete shadows*"] /* Looking for Back up deleting behaviors */
+[file where event.type == "change" and
+file.path : ("*.docx","*.xlsx","*.pdf","*.jpg","*.txt") ]

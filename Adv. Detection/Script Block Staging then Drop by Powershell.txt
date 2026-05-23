@@ -1,0 +1,8 @@
+Helps in detection of Staging phase using powershell and running encoded commands and then dropping the dropper behavior. This is classic Malware staging/Dropper behavior.
+Execution (TA0002), Defense Evasion (TA0005), Command and Control (TA0011), Command and Scripting Interpreter (T1059), Powershell (T1059.001), Obfuscated Files or Information (T1027), Command Obfuscation (T1027.010), Ingress Tool Transfer (T1105)
+
+
+sequence by process.entity_id with maxspan=10m
+[ process where event.type == "start" and process.name in ( "powershell.exe" , "pwsh.exe" ) and
+process.command_line in ( "*EncodedCommand*" , "*-enc*" , "*-e *" ) ]
+[ file where event.type == "creation" and file.path in ( "C:\\Users\\*\\AppData\\Local\\Temp\\*.exe" , "C:\\Users\\*\\AppData\\Roaming\\*.dll" , "C:\\Windows\\Tasks\\*.exe") ]

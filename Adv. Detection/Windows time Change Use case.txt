@@ -1,0 +1,11 @@
+Detection of Time change attempts in Windows Server and clients based on Event ID 4616 which helps attackers in order to evade Defenses and preventing Alerting Modules. PLEASE NOTE that the time frame is changeable based on your context.
+Defense Evasion (TA0005), Indicator Removal on Host (T1070.006)
+
+
+FROM log-windows*,logs-system*,logs-winlog* |
+WHERE event.code == “4616” |
+EVAL new_time = TO_DATETIME(winlog.event_data.NewTime) |
+EVAL new_time = TO_DATETIME(winlog.event_data.PreviousTime) |
+EVAL time_changed_seconds = ABS(DATE_DIFF(“seconds” , new_time , old_time)) |
+KEEP time_changed_seconds , host.ip , host.name , new_time , old_time |
+WHERE time_changed_seconds >= 120

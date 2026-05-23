@@ -1,0 +1,13 @@
+Detection of an initial access method where the attacker uses powershell in order to download and execute the payload. This strongly maps to Powershell-based execution + payload transfer.
+Detection intent:
+1. Powershell Execution
+2. WEB Download Activity
+3. In-Memory Execution
+4. Outbound Network Connection
+Execution (TA0002), Command and Control (TA0011), Command and Scripting Interpreter (T1059), Ingress Tool Transfer (T1105)
+
+
+sequence by process.entity_id with maxspan=5m
+[process where event.type == "start" and process.name in ("powershell.exe" , "pwsh.exe" ) and
+process.command_line in ("*IEX*" , "*Invoke-Expression*" , "*FromBase64string*" , "*DownloadString*" , "*WebClient*" , "*Invoke-WebRequest*" , "*curl*" , "*wget*") ]
+[network where process.name in ("powershell.exe" , "pwsh.exe") and network.direction in ( "outbound" , "egress" ) ]

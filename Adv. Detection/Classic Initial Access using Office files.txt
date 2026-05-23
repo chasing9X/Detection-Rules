@@ -1,0 +1,8 @@
+Detection of Initial Access using Office Macro-Enabled Files in a scenario where a macro-enabled office file dropper runs a command or an one-liner and makes an outbound connection.
+Initial Access (TA0001), Phishing (T1566),Spearphishing Attachment (T1566.001), Execution (TA0002)
+
+
+sequence by process.entity_id with maxspan=15m
+[ process where event.type == "start" and process.parent.name in ("winword.exe" , "excel.exe" , "powerpnt.exe" , "outlook.exe" ) and
+process.name in ("cmd.exe" , "powershell.exe" , "pwsh.exe" , "mshta.exe" ,"cscript.exe" , "wscript.exe" , "rundll32.exe" , "regsvr32.exe" , "msbuild.exe" , "certutil.exe" , "bitsadmin.exe") ]
+[network where process.name in ( "powershell.exe" , "pwsh.exe" , "mshta.exe" , "rundll32.exe" , "regsvr32.exe" ) and network.direction == "outbound"]

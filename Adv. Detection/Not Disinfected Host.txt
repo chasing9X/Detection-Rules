@@ -1,0 +1,11 @@
+Detects not disinfected host after A malware has been found on them. PLEASE NOTE that this rule has been written based on the Kaspersky AV data stream and it is possible to apply the changes based on your organization’s AV.
+Execution (TA0002), User Execution (T1204), Malicious File (T1204.002), Malicious Link (T1204.001), Defense Evasion (TA0005), Impair Defenses (T1562)
+
+
+sequence by host.id, file.path with maxspan=10m
+[any where data_stream.dataset == "kaspersky" and cef.device.event_class_id == "GNRL_EV_VIRUS_FOUND"]
+![any where data_stream.dataset == "kaspersky"
+and cef.device.event_class_id in (
+"GNRL_EV_OBJECT_DELETED",
+"GNRL_EV_OBJECT_NOTCURED"
+)]

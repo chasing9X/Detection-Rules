@@ -1,0 +1,7 @@
+Detects the clearing or configuration tampering of EventLog using utilities such as "wevtutil", "powershell" and "wmic". This technique were seen used by threat actors and ransomware strains in order to evade defenses.
+Defense Evasion (TA0005), Indicator Removal (T1070), Clear Windows Event Logs (T1070.001), Impair Defenses (T1562), Disable Windows Event Logging (T1562.002)
+
+
+process where (((process.name: "wevtutil.exe" or process.executable: "*\\wevttile.exe") and process.command_line: ("*clear-log*" , "*cl*" , "*set-log*" , "*sl*" , "*lfn*")) or
+(process.executable: ("*\\powershell.exe" , "*\\powershell_ise.exe" , "*\\pwsh.exe") and (process.command_line: ("*clear-eventlog*" , "*remove-eventlog*" , "*limit-eventlog*" , "*clear-winevent*") or (process.command_line: "*Diagnostics.EventLog*" and process.command_line:"*Clear*"))) or
+(process.executable: ("*\\powershell.exe" , "*\\powershell_ise.exe" , "*\\pwsh.exe") and process.command_line:"*ClearEventLog*")) and not ((process.parent.executable:"C:\\Windows\\SysWOW64\\msiexec.exe" or process.command_line:"C:\\Windows\\System32\\msiexec.exe") and process.command_line:"*sl*")

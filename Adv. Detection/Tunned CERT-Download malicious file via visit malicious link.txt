@@ -1,0 +1,11 @@
+The attacker gives the victim a document file and tricks them into clicking on the links in it. After the victim clicks on the link, a series of files may be downloaded or they may be redirected to a site where they are tricked into clicking on malicious files that the victim believes are trustworthy. These files can help the attacker in later stages.
+Execution (TA0002), User Execution (T1204) , Malicious Link (T1204.001), Phishing (T1566),Spearphishing Attachment (T1566.001)
+
+
+sequence by host.id,user.name with maxspan=20m
+[network where event.code == "3" and process.name : ("chrome.exe" , "firefox.exe" ,"iexplorer.exe" , "msedge.exe") and
+destination.ip != "TRUSTED INTERNAL WEB APPS" and
+destination.ip != "TRUSTED ADDRESSES" ]
+[file where event.code == "11" and process.name:("chrome.exe" , "firefox.exe" ,"iexplorer.exe" , "msedge.exe") and
+file.path like~ ("*\\Downloads\\*" , "*\\TEMP\\*") and
+file.name like~ ("*.exe*" , "*.docm*" , "*.js*" , "*.zip*") ]
