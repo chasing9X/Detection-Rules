@@ -5,9 +5,7 @@ WHERE NOT dns.question.name LIKE "*microsoft.com" |
 WHERE NOT dns.question.name LIKE "*azure.com" |
 WHERE NOT dns.question.name LIKE "*office.com" |
 WHERE NOT dns.question.name LIKE "*kaspersky.com" |
-WHERE NOT dns.question.name LIKE "*airport.ir" | 
-WHERE NOT dns.question.name LIKE "*amazonaws.com" |
-WHERE NOT dns.question.name LIKE "*mehrabad.ir" | 
+WHERE NOT dns.question.name LIKE "*amazonaws.com" | 
 WHERE NOT dns.question.name LIKE "*azure.net" |
 WHERE NOT dns.question.name LIKE "*akadns.net" | 
 WHERE NOT dns.question.name LIKE "*ip6.arpa" 
